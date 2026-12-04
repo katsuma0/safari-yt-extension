@@ -252,6 +252,15 @@
       css: 'ytd-app ytd-page-manager{margin-left:0!important}'
     },
     {
+      id: 'hideGuideChannels', group: 'chrome', on: true,
+      label: 'Hide channels in the sidebar',
+      hint: "Keeps the Subscriptions link, drops the list of channels and their blue dots under it.",
+      hide: [
+        'ytd-guide-section-renderer ytd-guide-entry-renderer:has(a[href^="/@"],a[href^="/channel/"],a[href^="/c/"],a[href^="/user/"])',
+        'ytd-guide-section-renderer:has(ytd-guide-entry-renderer a:is([href^="/@"],[href^="/channel/"])) ytd-guide-collapsible-entry-renderer'
+      ]
+    },
+    {
       id: 'hideGuideExplore', group: 'chrome',
       label: 'Hide Explore in the sidebar',
       hide: ['ytd-guide-section-renderer:has(a[href^="/gaming"],a[href*="/feed/trending"],a[href^="/feed/storefront"])']
