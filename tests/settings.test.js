@@ -13,7 +13,7 @@ for (const s of B.SETTINGS) {
   ids.add(s.id);
   assert(groups.has(s.group), s.id + ' has unknown group');
   assert(s.label, s.id + ' needs a label');
-  assert(s.hide || s.css || s.id === 'redirectShorts', s.id + ' does nothing');
+  assert(s.hide || s.css || s.js, s.id + ' does nothing');
   for (const text of [s.label, s.hint || '']) {
     assert(!/—/.test(text), s.id + ' copy has an em dash');
   }

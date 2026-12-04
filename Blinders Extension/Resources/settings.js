@@ -41,7 +41,14 @@
     {
       id: 'redirectShorts', group: 'general', on: true,
       label: 'Open Shorts in the normal player',
-      hint: "If you land on a Short anyway, you get a regular video page. No swipe feed."
+      hint: "If you land on a Short anyway, you get a regular video page. No swipe feed.",
+      js: true
+    },
+    {
+      id: 'watchTimer', group: 'general', on: true,
+      label: 'Show time wasted today',
+      hint: "A counter at the top of the page. It ticks every second a video plays and resets at 6am.",
+      js: true
     },
     {
       id: 'grayscalePage', group: 'general',
@@ -175,6 +182,12 @@
       label: 'Grayscale video',
       hint: 'Every video plays in black and white. Same content, less stimulation.',
       css: `.html5-video-player video{${GRAY}}`
+    },
+    {
+      id: 'playerNoAmbient', group: 'player', on: true,
+      label: 'Kill the glow behind the video',
+      hint: "Ambient mode bleeds the video's colors into the page. This gives you a flat background.",
+      hide: ['#cinematics', '#cinematics-container', '#cinematics-full-bleed-container']
     },
     {
       id: 'playerHideEndscreen', group: 'player', on: true,
