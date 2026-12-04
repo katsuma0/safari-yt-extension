@@ -50,9 +50,14 @@
     if (!badge) return;
     const t = Math.floor(watch.seconds + pending);
     const pad = (n) => String(n).padStart(2, '0');
-    const text = 'Wasted today ' + Math.floor(t / 3600) + ':' + pad(Math.floor(t / 60) % 60) + ':' + pad(t % 60);
+    const text = 'Wasted: ' + Math.floor(t / 3600) + ':' + pad(Math.floor(t / 60) % 60) + ':' + pad(t % 60);
     if (badge.textContent !== text) badge.textContent = text;
-    if (!badge.isConnected) document.documentElement.appendChild(badge);
+    if (!badge.isConnected) {
+      // Sits inside the header, just left of the search box. If YouTube
+      // rebuilds the header, the next tick puts it back.
+      const center = document.querySelector('ytd-masthead #center');
+      if (center) center.insertBefore(badge, center.firstChild);
+    }
   }
 
   function flush() {
@@ -90,10 +95,9 @@
     badge = document.createElement('div');
     badge.id = 'blinders-timer';
     badge.style.cssText =
-      'position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2147483647;' +
-      'padding:1px 10px 2px;border-radius:0 0 8px 8px;background:#111;color:#fff;' +
-      'font:600 11px/14px -apple-system,BlinkMacSystemFont,sans-serif;' +
-      'font-variant-numeric:tabular-nums;pointer-events:none;opacity:.85';
+      'flex:none;align-self:center;margin-right:16px;white-space:nowrap;pointer-events:none;' +
+      'font:400 16px Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums;' +
+      'color:var(--yt-spec-text-primary,currentColor)';
     lastTick = Date.now();
     wasPlaying = false;
     ext.storage.local.get(WATCH).then((r) => {

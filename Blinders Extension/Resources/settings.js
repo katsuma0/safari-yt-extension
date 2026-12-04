@@ -47,7 +47,7 @@
     {
       id: 'watchTimer', group: 'general', on: true,
       label: 'Show time wasted today',
-      hint: "A counter at the top of the page. It ticks every second a video plays and resets at 6am.",
+      hint: "A counter next to the search bar. It ticks every second a video plays and resets at 6am.",
       js: true
     },
     {
