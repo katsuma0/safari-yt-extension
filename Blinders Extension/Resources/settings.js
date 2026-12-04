@@ -232,6 +232,12 @@
       hide: ['ytd-search ytd-continuation-item-renderer']
     },
     {
+      id: 'subsHideRelevant', group: 'search', on: true,
+      label: 'Hide "Most relevant" in subscriptions',
+      hint: "You subscribed to see what's new, not what an algorithm ranked. Newest first, nothing else.",
+      hide: [`${SUBS} ytd-rich-section-renderer:has(ytd-rich-shelf-renderer:not([is-shorts]))`]
+    },
+    {
       id: 'subsNoInfinite', group: 'search',
       label: 'Stop infinite scroll in subscriptions',
       hide: [`${SUBS} ytd-continuation-item-renderer`]
