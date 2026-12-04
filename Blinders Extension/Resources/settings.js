@@ -184,6 +184,12 @@
       css: `.html5-video-player video{${GRAY}}`
     },
     {
+      id: 'theaterDefault', group: 'player',
+      label: 'Open videos in theater mode',
+      hint: "Every video you click starts wide. You can still shrink one with the player button.",
+      js: true
+    },
+    {
       id: 'playerNoAmbient', group: 'player', on: true,
       label: 'Kill the glow behind the video',
       hint: "Ambient mode bleeds the video's colors into the page. This gives you a flat background.",

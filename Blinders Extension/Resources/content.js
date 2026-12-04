@@ -21,11 +21,43 @@
     if (m) location.replace('/watch?v=' + m[1]);
   }
 
+  // Theater mode by default. The cookie is YouTube's own preference, so most
+  // loads start wide with no work. The button click is the backup, checked a
+  // few times per navigation and then left alone, so you can still shrink a
+  // video by hand.
+  let theaterTimer = null;
+  function theater() {
+    clearInterval(theaterTimer);
+    if (!state.enabled || !state.theaterDefault) return;
+    if (!/(^|; )wide=1/.test(document.cookie)) {
+      document.cookie = 'wide=1; domain=.youtube.com; path=/; max-age=31536000';
+    }
+    if (location.pathname !== '/watch') return;
+    let tries = 0;
+    let seen = 0;
+    theaterTimer = setInterval(() => {
+      const flexy = document.querySelector('ytd-watch-flexy');
+      const button = document.querySelector('.ytp-size-button');
+      if (flexy && button) {
+        const wide = flexy.hasAttribute('theater') || flexy.hasAttribute('fullscreen');
+        // Wait for two looks in a row so a page that's about to go wide on
+        // its own doesn't get toggled back.
+        if (wide || ++seen >= 2) {
+          if (!wide) button.click();
+          clearInterval(theaterTimer);
+        }
+      } else if (++tries > 40) {
+        clearInterval(theaterTimer);
+      }
+    }, 250);
+  }
+
   function apply() {
     const css = B.buildCSS(state);
     if (style.textContent !== css) style.textContent = css;
     if (!style.isConnected) document.documentElement.appendChild(style);
     redirectShorts();
+    theater();
     if (state.enabled && state.watchTimer) startTimer();
     else stopTimer();
   }
@@ -160,4 +192,5 @@
   // YouTube is a single-page app, so catch in-app navigation to Shorts too.
   document.addEventListener('yt-navigate-start', redirectShorts, true);
   document.addEventListener('yt-navigate-finish', redirectShorts, true);
+  document.addEventListener('yt-navigate-finish', theater, true);
 })();
