@@ -40,6 +40,7 @@
   let wasPlaying = false;
   let ticker = null;
   let badge = null;
+  let badgeTheme = null;
 
   function dayKey() {
     const d = new Date(Date.now() - 6 * 3600 * 1000);
@@ -57,6 +58,24 @@
       // rebuilds the header, the next tick puts it back.
       const center = document.querySelector('ytd-masthead #center');
       if (center) center.insertBefore(badge, center.firstChild);
+      badgeTheme = null;
+    }
+    // Copy the look of the "Search" placeholder so the counter reads the same
+    // in light and dark mode. Only redone when the theme flips.
+    const theme = document.documentElement.hasAttribute('dark') ? 'dark' : 'light';
+    if (badge.isConnected && theme !== badgeTheme) {
+      badgeTheme = theme;
+      let color = theme === 'dark' ? '#aaa' : '#606060';
+      const input = document.querySelector('ytd-masthead input[name="search_query"], ytd-masthead input');
+      if (input) {
+        const ph = getComputedStyle(input, '::placeholder');
+        const own = getComputedStyle(input);
+        if (ph.color) color = ph.color;
+        badge.style.fontSize = own.fontSize;
+        badge.style.fontFamily = own.fontFamily;
+        badge.style.fontWeight = own.fontWeight;
+      }
+      badge.style.color = color;
     }
   }
 
@@ -96,8 +115,7 @@
     badge.id = 'blinders-timer';
     badge.style.cssText =
       'flex:none;align-self:center;margin-right:16px;white-space:nowrap;pointer-events:none;' +
-      'font:400 16px Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums;' +
-      'color:var(--yt-spec-text-primary,currentColor)';
+      'font:400 16px Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums';
     lastTick = Date.now();
     wasPlaying = false;
     ext.storage.local.get(WATCH).then((r) => {
