@@ -27,7 +27,13 @@ You need a Mac with Xcode 15 or newer.
 3. In Safari's Develop menu (or Settings, Developer), turn on "Allow unsigned extensions". Safari resets this each time you quit it.
 4. Turn on Blinders in Settings, Extensions, and allow it on youtube.com.
 
-To skip steps 2 and 3 for good, open the project in Xcode and pick your own team under Signing for both targets.
+To skip steps 2 and 3 for good, sign it with your own Apple Development certificate. Add your Apple ID in Xcode (Settings, Accounts, Manage Certificates), then run:
+
+```bash
+./install.sh
+```
+
+It builds, signs, and installs Blinders to Applications. Safari keeps a signed copy after a restart.
 
 ## Add a setting
 
