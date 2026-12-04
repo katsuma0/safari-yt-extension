@@ -1,0 +1,417 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B10000000000000000000101 /* BlindersApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000201 /* BlindersApp.swift */; };
+		B10000000000000000000102 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000203 /* SafariWebExtensionHandler.swift */; };
+		B10000000000000000000103 /* Blinders Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B10000000000000000000207 /* Blinders Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B10000000000000000000111 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000211 /* manifest.json */; };
+		B10000000000000000000112 /* settings.js in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000212 /* settings.js */; };
+		B10000000000000000000113 /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000213 /* content.js */; };
+		B10000000000000000000114 /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000214 /* popup.html */; };
+		B10000000000000000000115 /* popup.css in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000215 /* popup.css */; };
+		B10000000000000000000116 /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000216 /* popup.js */; };
+		B10000000000000000000117 /* images in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000217 /* images */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B10000000000000000000301 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B10000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B10000000000000000000502;
+			remoteInfo = "Blinders Extension";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B10000000000000000000604 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B10000000000000000000103 /* Blinders Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		B10000000000000000000201 /* BlindersApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlindersApp.swift; sourceTree = "<group>"; };
+		B10000000000000000000202 /* Blinders.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Blinders.entitlements; sourceTree = "<group>"; };
+		B10000000000000000000203 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		B10000000000000000000204 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B10000000000000000000205 /* Blinders_Extension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Blinders_Extension.entitlements; sourceTree = "<group>"; };
+		B10000000000000000000206 /* Blinders.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Blinders.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000000000000000000207 /* Blinders Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Blinders Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000000000000000000211 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
+		B10000000000000000000212 /* settings.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = settings.js; sourceTree = "<group>"; };
+		B10000000000000000000213 /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = content.js; sourceTree = "<group>"; };
+		B10000000000000000000214 /* popup.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = popup.html; sourceTree = "<group>"; };
+		B10000000000000000000215 /* popup.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = popup.css; sourceTree = "<group>"; };
+		B10000000000000000000216 /* popup.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = popup.js; sourceTree = "<group>"; };
+		B10000000000000000000217 /* images */ = {isa = PBXFileReference; lastKnownFileType = folder; path = images; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B10000000000000000000602 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B10000000000000000000612 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		B10000000000000000000401 = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000402 /* Blinders */,
+				B10000000000000000000403 /* Blinders Extension */,
+				B10000000000000000000405 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B10000000000000000000402 /* Blinders */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000201 /* BlindersApp.swift */,
+				B10000000000000000000202 /* Blinders.entitlements */,
+			);
+			path = Blinders;
+			sourceTree = "<group>";
+		};
+		B10000000000000000000403 /* Blinders Extension */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000404 /* Resources */,
+				B10000000000000000000203 /* SafariWebExtensionHandler.swift */,
+				B10000000000000000000204 /* Info.plist */,
+				B10000000000000000000205 /* Blinders_Extension.entitlements */,
+			);
+			path = "Blinders Extension";
+			sourceTree = "<group>";
+		};
+		B10000000000000000000404 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000211 /* manifest.json */,
+				B10000000000000000000212 /* settings.js */,
+				B10000000000000000000213 /* content.js */,
+				B10000000000000000000214 /* popup.html */,
+				B10000000000000000000215 /* popup.css */,
+				B10000000000000000000216 /* popup.js */,
+				B10000000000000000000217 /* images */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		B10000000000000000000405 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000206 /* Blinders.app */,
+				B10000000000000000000207 /* Blinders Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B10000000000000000000501 /* Blinders */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B10000000000000000000802 /* Build configuration list for PBXNativeTarget "Blinders" */;
+			buildPhases = (
+				B10000000000000000000601 /* Sources */,
+				B10000000000000000000602 /* Frameworks */,
+				B10000000000000000000603 /* Resources */,
+				B10000000000000000000604 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B10000000000000000000302 /* PBXTargetDependency */,
+			);
+			name = Blinders;
+			productName = Blinders;
+			productReference = B10000000000000000000206 /* Blinders.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B10000000000000000000502 /* Blinders Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B10000000000000000000803 /* Build configuration list for PBXNativeTarget "Blinders Extension" */;
+			buildPhases = (
+				B10000000000000000000611 /* Sources */,
+				B10000000000000000000612 /* Frameworks */,
+				B10000000000000000000613 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Blinders Extension";
+			productName = "Blinders Extension";
+			productReference = B10000000000000000000207 /* Blinders Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B10000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+			};
+			buildConfigurationList = B10000000000000000000801 /* Build configuration list for PBXProject "Blinders" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = B10000000000000000000401;
+			productRefGroup = B10000000000000000000405 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B10000000000000000000501 /* Blinders */,
+				B10000000000000000000502 /* Blinders Extension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B10000000000000000000603 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B10000000000000000000613 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000111 /* manifest.json in Resources */,
+				B10000000000000000000112 /* settings.js in Resources */,
+				B10000000000000000000113 /* content.js in Resources */,
+				B10000000000000000000114 /* popup.html in Resources */,
+				B10000000000000000000115 /* popup.css in Resources */,
+				B10000000000000000000116 /* popup.js in Resources */,
+				B10000000000000000000117 /* images in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B10000000000000000000601 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000101 /* BlindersApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B10000000000000000000611 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000102 /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B10000000000000000000302 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B10000000000000000000502 /* Blinders Extension */;
+			targetProxy = B10000000000000000000301 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		B10000000000000000000701 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		B10000000000000000000702 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		B10000000000000000000711 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Blinders/Blinders.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Blinders;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.blinders.Blinders;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B10000000000000000000712 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Blinders/Blinders.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Blinders;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.blinders.Blinders;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		B10000000000000000000721 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Blinders Extension/Blinders_Extension.entitlements";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Blinders Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Blinders;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.blinders.Blinders.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B10000000000000000000722 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Blinders Extension/Blinders_Extension.entitlements";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Blinders Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Blinders;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.blinders.Blinders.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B10000000000000000000801 /* Build configuration list for PBXProject "Blinders" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B10000000000000000000701 /* Debug */,
+				B10000000000000000000702 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B10000000000000000000802 /* Build configuration list for PBXNativeTarget "Blinders" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B10000000000000000000711 /* Debug */,
+				B10000000000000000000712 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B10000000000000000000803 /* Build configuration list for PBXNativeTarget "Blinders Extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B10000000000000000000721 /* Debug */,
+				B10000000000000000000722 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B10000000000000000000001 /* Project object */;
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blinders</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Blinders</h1>
+      <p id="tagline">YouTube, minus the bait.</p>
+    </div>
+    <label class="switch" title="Turn everything on or off">
+      <input type="checkbox" id="master">
+      <span class="track"></span>
+    </label>
+  </header>
+  <input type="search" id="search" placeholder="Find a setting" autocomplete="off">
+  <main id="list"></main>
+  <p id="empty" hidden>Nothing matches. Try a shorter word.</p>
+  <footer>
+    <span id="count"></span>
+    <button id="reset" type="button">Reset</button>
+  </footer>
+  <script src="settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
