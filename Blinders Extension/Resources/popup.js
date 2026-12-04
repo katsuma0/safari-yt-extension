@@ -16,6 +16,7 @@
     $('master').checked = state.enabled;
     document.body.classList.toggle('paused', !state.enabled);
     $('tagline').textContent = state.enabled ? 'YouTube, minus the bait.' : "Paused. YouTube is back to its old tricks.";
+    for (const sel of document.querySelectorAll('select[data-id]')) sel.value = String(state[sel.dataset.id]);
     let total = 0;
     for (const group of document.querySelectorAll('details')) {
       let n = 0;
@@ -52,21 +53,32 @@
           hint.textContent = s.hint;
           text.append(hint);
         }
-        const sw = document.createElement('span');
-        sw.className = 'switch';
-        const input = document.createElement('input');
-        input.type = 'checkbox';
-        input.dataset.id = s.id;
-        input.addEventListener('change', () => {
-          state[s.id] = input.checked;
-          save();
-        });
-        const track = document.createElement('span');
-        track.className = 'track';
-        sw.append(input, track);
+        let sw;
+        if (s.type === 'select') {
+          sw = document.createElement('select');
+          sw.dataset.id = s.id;
+          s.options.forEach((name, i) => sw.add(new Option(name, i)));
+          sw.addEventListener('change', () => {
+            state[s.id] = Number(sw.value);
+            save();
+          });
+        } else {
+          sw = document.createElement('span');
+          sw.className = 'switch';
+          const input = document.createElement('input');
+          input.type = 'checkbox';
+          input.dataset.id = s.id;
+          input.addEventListener('change', () => {
+            state[s.id] = input.checked;
+            save();
+          });
+          const track = document.createElement('span');
+          track.className = 'track';
+          sw.append(input, track);
+          inputs.set(s.id, input);
+        }
         row.append(text, sw);
         details.append(row);
-        inputs.set(s.id, input);
         rows.push({ row, details, text: (s.label + ' ' + (s.hint || '')).toLowerCase() });
       }
       list.append(details);

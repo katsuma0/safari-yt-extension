@@ -65,8 +65,8 @@
   // Time wasted today. One timer, one querySelector per second, and a write
   // to storage every few seconds while a video is playing. The day rolls over
   // at 6am so a late night counts against the day you started it.
-  const WATCH = 'watch';
-  let watch = { day: '', seconds: 0 };
+  const LOG = 'watchLog';
+  let log = {}; // { 'YYYY-MM-DD': seconds }, one entry per 6am-to-6am day
   let pending = 0;
   let lastTick = 0;
   let wasPlaying = false;
@@ -74,16 +74,30 @@
   let badge = null;
   let badgeTheme = null;
 
-  function dayKey() {
-    const d = new Date(Date.now() - 6 * 3600 * 1000);
-    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  const pad = (n) => String(n).padStart(2, '0');
+  const fmtDay = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  // Shift the clock back six hours so "today" starts at 6am.
+  const shifted = () => new Date(Date.now() - 6 * 3600 * 1000);
+  const dayKey = () => fmtDay(shifted());
+  function weekStartKey() {
+    const d = shifted();
+    d.setDate(d.getDate() - ((d.getDay() - (Number(state.weekResetDay) || 0) + 7) % 7));
+    return fmtDay(d);
   }
+  const clock = (sec) => {
+    const t = Math.floor(sec);
+    return Math.floor(t / 3600) + ':' + pad(Math.floor(t / 60) % 60) + ':' + pad(t % 60);
+  };
 
   function render() {
     if (!badge) return;
-    const t = Math.floor(watch.seconds + pending);
-    const pad = (n) => String(n).padStart(2, '0');
-    const text = 'Wasted: ' + Math.floor(t / 3600) + ':' + pad(Math.floor(t / 60) % 60) + ':' + pad(t % 60);
+    let text = 'Wasted: ' + clock((log[dayKey()] || 0) + pending);
+    if (state.showWeekly) {
+      const start = weekStartKey();
+      let week = pending;
+      for (const k in log) if (k >= start) week += log[k];
+      text += '   Week: ' + clock(week);
+    }
     if (badge.textContent !== text) badge.textContent = text;
     if (!badge.isConnected) {
       // Sits inside the header, just left of the search box. If YouTube
@@ -92,8 +106,8 @@
       if (center) center.insertBefore(badge, center.firstChild);
       badgeTheme = null;
     }
-    // Copy the look of the "Search" placeholder so the counter reads the same
-    // in light and dark mode. Only redone when the theme flips.
+    // Borrow the color of the "Search" placeholder so the counter reads the
+    // same in light and dark mode. Only redone when the theme flips.
     const theme = document.documentElement.hasAttribute('dark') ? 'dark' : 'light';
     if (badge.isConnected && theme !== badgeTheme) {
       badgeTheme = theme;
@@ -101,11 +115,8 @@
       const input = document.querySelector('ytd-masthead input[name="search_query"], ytd-masthead input');
       if (input) {
         const ph = getComputedStyle(input, '::placeholder');
-        const own = getComputedStyle(input);
         if (ph.color) color = ph.color;
-        badge.style.fontSize = own.fontSize;
-        badge.style.fontFamily = own.fontFamily;
-        badge.style.fontWeight = own.fontWeight;
+        badge.style.fontFamily = getComputedStyle(input).fontFamily;
       }
       badge.style.color = color;
     }
@@ -115,21 +126,23 @@
     const add = pending;
     if (!add) return;
     pending = 0;
-    watch.seconds += add;
-    ext.storage.local.get(WATCH).then((r) => {
-      const today = dayKey();
-      const base = r[WATCH] && r[WATCH].day === today ? r[WATCH].seconds : 0;
-      watch = { day: today, seconds: base + add };
-      ext.storage.local.set({ [WATCH]: watch });
+    const today = dayKey();
+    log[today] = (log[today] || 0) + add;
+    ext.storage.local.get(LOG).then((r) => {
+      const fresh = r[LOG] || {};
+      fresh[today] = (fresh[today] || 0) + add;
+      // A week of history is all the weekly total ever needs.
+      const cutoff = shifted();
+      cutoff.setDate(cutoff.getDate() - 8);
+      const oldest = fmtDay(cutoff);
+      for (const k in fresh) if (k < oldest) delete fresh[k];
+      log = fresh;
+      ext.storage.local.set({ [LOG]: fresh });
     });
   }
 
   function tick() {
     const now = Date.now();
-    if (watch.day !== dayKey()) {
-      watch = { day: dayKey(), seconds: 0 };
-      pending = 0;
-    }
     const v = document.querySelector('video.html5-main-video') || document.querySelector('video');
     const playing = !!v && !v.paused && !v.ended && v.readyState > 2;
     // Background tabs get their timers slowed down, so count real elapsed
@@ -142,16 +155,16 @@
   }
 
   function startTimer() {
-    if (ticker) return;
+    if (ticker) return render();
     badge = document.createElement('div');
     badge.id = 'blinders-timer';
     badge.style.cssText =
-      'flex:none;align-self:center;margin-right:16px;white-space:nowrap;pointer-events:none;' +
-      'font:400 16px Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums';
+      'flex:none;align-self:center;margin-right:16px;white-space:pre;pointer-events:none;' +
+      'font:500 20px Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums';
     lastTick = Date.now();
     wasPlaying = false;
-    ext.storage.local.get(WATCH).then((r) => {
-      if (r[WATCH] && r[WATCH].day === dayKey()) watch = r[WATCH];
+    ext.storage.local.get(LOG).then((r) => {
+      log = r[LOG] || {};
       render();
     });
     ticker = setInterval(tick, 1000);
@@ -183,8 +196,8 @@
   ext.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local') return;
     if (changes[B.STORAGE_KEY]) adopt(changes[B.STORAGE_KEY].newValue);
-    if (changes[WATCH] && changes[WATCH].newValue) {
-      watch = changes[WATCH].newValue;
+    if (changes[LOG]) {
+      log = changes[LOG].newValue || {};
       render();
     }
   });

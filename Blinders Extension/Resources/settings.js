@@ -51,6 +51,19 @@
       js: true
     },
     {
+      id: 'showWeekly', group: 'general',
+      label: 'Show the weekly total too',
+      hint: "Adds this week's damage next to today's.",
+      js: true
+    },
+    {
+      id: 'weekResetDay', group: 'general', type: 'select', value: 1,
+      label: 'Week resets on',
+      hint: 'At 6am, same as the daily counter.',
+      options: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      js: true
+    },
+    {
       id: 'grayscalePage', group: 'general',
       label: 'Grayscale everything',
       hint: 'The whole site in black and white. Less candy, less pull.',
@@ -319,13 +332,13 @@
   ];
 
   const DEFAULTS = { enabled: true };
-  for (const s of SETTINGS) DEFAULTS[s.id] = !!s.on;
+  for (const s of SETTINGS) DEFAULTS[s.id] = s.type === 'select' ? s.value : !!s.on;
 
   function buildCSS(state) {
     if (!state || !state.enabled) return '';
     let out = '';
     for (const s of SETTINGS) {
-      if (!state[s.id]) continue;
+      if (!state[s.id] || s.type === 'select') continue;
       if (s.hide) out += s.hide.join(',') + '{display:none!important}';
       if (s.css) out += s.css;
     }
