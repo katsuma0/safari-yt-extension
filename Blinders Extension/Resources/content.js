@@ -122,23 +122,51 @@
     }
   }
 
+  // The log lives in the page's localStorage first, because that write is
+  // synchronous: it survives a refresh mid-video and tabs can't race each
+  // other. Extension storage keeps a second copy in case the site data is
+  // cleared.
+  const LOG_CACHE = 'blinders:watchLog';
+  function readLocal() {
+    try {
+      return JSON.parse(localStorage.getItem(LOG_CACHE)) || {};
+    } catch (_) {
+      return {};
+    }
+  }
+  function writeLocal() {
+    try {
+      localStorage.setItem(LOG_CACHE, JSON.stringify(log));
+    } catch (_) {}
+  }
+  // Counts only go up within a day, so the larger number is the newer one.
+  function merge(other) {
+    let changed = false;
+    for (const k in other || {}) {
+      if (typeof other[k] === 'number' && other[k] > (log[k] || 0)) {
+        log[k] = other[k];
+        changed = true;
+      }
+    }
+    return changed;
+  }
+
   function flush() {
     const add = pending;
     if (!add) return;
     pending = 0;
     const today = dayKey();
+    log = readLocal();
     log[today] = (log[today] || 0) + add;
-    ext.storage.local.get(LOG).then((r) => {
-      const fresh = r[LOG] || {};
-      fresh[today] = (fresh[today] || 0) + add;
-      // A week of history is all the weekly total ever needs.
-      const cutoff = shifted();
-      cutoff.setDate(cutoff.getDate() - 8);
-      const oldest = fmtDay(cutoff);
-      for (const k in fresh) if (k < oldest) delete fresh[k];
-      log = fresh;
-      ext.storage.local.set({ [LOG]: fresh });
-    });
+    // A week of history is all the weekly total ever needs.
+    const cutoff = shifted();
+    cutoff.setDate(cutoff.getDate() - 8);
+    const oldest = fmtDay(cutoff);
+    for (const k in log) if (k < oldest) delete log[k];
+    writeLocal();
+    try {
+      Promise.resolve(ext.storage.local.set({ [LOG]: log })).catch(() => {});
+    } catch (_) {}
   }
 
   function tick() {
@@ -163,8 +191,9 @@
       'font:500 20px Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums';
     lastTick = Date.now();
     wasPlaying = false;
+    log = readLocal();
     ext.storage.local.get(LOG).then((r) => {
-      log = r[LOG] || {};
+      if (merge(r[LOG])) writeLocal();
       render();
     });
     ticker = setInterval(tick, 1000);
@@ -181,6 +210,13 @@
   }
 
   addEventListener('pagehide', flush);
+  // Another YouTube tab wrote a new total.
+  addEventListener('storage', (e) => {
+    if (e.key === LOG_CACHE && ticker) {
+      merge(readLocal());
+      render();
+    }
+  });
 
   function adopt(stored) {
     state = { ...B.DEFAULTS, ...(stored || {}) };
@@ -196,10 +232,7 @@
   ext.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local') return;
     if (changes[B.STORAGE_KEY]) adopt(changes[B.STORAGE_KEY].newValue);
-    if (changes[LOG]) {
-      log = changes[LOG].newValue || {};
-      render();
-    }
+    if (changes[LOG] && merge(changes[LOG].newValue)) render();
   });
 
   // YouTube is a single-page app, so catch in-app navigation to Shorts too.
